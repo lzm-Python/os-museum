@@ -3,7 +3,20 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
-const systems = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'systems.json'), 'utf8'));
+
+// 优先读分厅数据（data/systems/*.json），没有就回退旧的单文件
+const HALLS = ['microsoft', 'apple', 'google', 'custom', 'china', 'linux', 'nokia', 'vintage'];
+const SPLIT = path.join(ROOT, 'data', 'systems');
+let systems;
+if (fs.existsSync(SPLIT)) {
+  systems = [];
+  for (const h of HALLS) {
+    const f = path.join(SPLIT, h + '.json');
+    if (fs.existsSync(f)) systems = systems.concat(JSON.parse(fs.readFileSync(f, 'utf8')));
+  }
+} else {
+  systems = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'systems.json'), 'utf8'));
+}
 
 const HOME = path.join(ROOT, 'assets');
 ['wallpapers', 'icons', 'logos'].forEach(d => fs.mkdirSync(path.join(HOME, d), { recursive: true }));
@@ -23,14 +36,23 @@ let md = '# 本地素材清单\n\n';
 md += '把下面每一张图按「文件名」放进对应目录，路径必须完全一致，代码就是按这个路径找图的。\n';
 md += '放不进去之前，展厅里会显示「缺失素材」的提示框，不会假装成真壁纸。\n\n';
 
-md += '## 一、壁纸（' + systems.length + ' 张）\n\n';
+const solidList = systems.filter(s => s.solid);
+const imageList = systems.filter(s => !s.solid);
+
+md += '## 一、壁纸（' + imageList.length + ' 张）\n\n';
 md += '目录：`assets/wallpapers/`\n\n';
 md += '| 文件名 | 系统 | 建议尺寸 |\n|---|---|---|\n';
 
-for (const s of systems) {
+for (const s of imageList) {
   const file = path.basename(s.wallpaper);
   manifest.wallpapers.push({ id: s.id, path: s.wallpaper, size: sizeOf(s) });
   md += `| ${file} | ${s.name} ${s.version} | ${sizeOf(s)} |\n`;
+}
+
+if (solidList.length) {
+  md += '\n以下系统的桌面本来就是纯色，仓库里已内置同色 SVG（`assets/wallpapers/<系统id>.svg`），**不需要你另放壁纸图**：\n\n';
+  md += solidList.map(s => `- ${s.name} ${s.version}（${s.solid}）`).join('\n') + '\n';
+  manifest.solids = solidList.map(s => ({ id: s.id, name: s.name + ' ' + s.version, color: s.solid }));
 }
 
 md += '\n## 二、厂商 Logo（' + [...new Set(systems.map(s => s.vendorId))].length + ' 个）\n\n';
@@ -68,6 +90,7 @@ for (const s of systems) {
 
 md += '\n## 四、说明\n\n';
 md += '- 壁纸必须是该系统**真实的**默认壁纸或官方截图，不要用纯色或渐变顶替。\n';
+md += '- 例外：带 `solid` 字段的系统（Windows 1.x/2.x/3.x、NT 4.0、95、98）桌面本来就是纯色，仓库已内置同色 SVG，不用另找壁纸。\n';
 md += '- 手机系统的壁纸请用竖图，桌面系统用横图，比例不对会被裁切。\n';
 md += '- 图标缺失时窗口和桌面会显示「缺图」占位，不影响运行。\n';
 md += '- 全部放好之后，直接双击根目录的 `打包.bat` 重新出 exe 即可。\n';
