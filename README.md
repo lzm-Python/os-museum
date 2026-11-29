@@ -38,19 +38,20 @@ os-museum/
 │     ├─ shells.css        显示器、手机、直板机三种硬件外壳
 │     └─ skins.css         59 种系统外观变量
 ├─ assets/
-│  ├─ wallpapers/          真实壁纸，100 张，命名见 素材清单.md
+│  ├─ wallpapers/          真实壁纸，命名规则见运行 node tools/gen-manifest.js 生成的素材清单
 │  ├─ icons/<系统id>/      该系统自己的图标
 │  ├─ logos/               厂商 Logo
 │  └─ manifest.json        机器可读的素材索引
-├─ tools/gen-manifest.js   改了展品数据之后重新生成素材清单
-└─ 素材清单.md             你要准备的全部图片
+└─ tools/gen-manifest.js   改了展品数据之后重新生成素材清单（生成 assets/manifest.json 与 素材清单.md）
 ```
 
 ## 素材规则
 
 - 壁纸一律用该系统**真实的**默认壁纸或官方截图，代码里不提供纯色 / 渐变当替身。
+- 唯一的例外是数据里带 `solid` 底色的系统（Windows 1.x / 2.x / 3.x、NT 4.0、95、98）：它们当年桌面本来就是纯色，仓库内置了同色 SVG（`assets/wallpapers/<id>.svg`），不用另找壁纸图。
 - 缺少图片时，界面会显示「缺失素材」并写出期望路径，不会伪装成真实壁纸。
 - 所有引用都是相对路径（`assets/wallpapers/winxp_bliss.jpg`），没有任何外部链接。
+- 素材清单不入库，需要时跑 `node tools/gen-manifest.js` 在本地生成（它同时更新 `assets/manifest.json`）。
 
 ## 双端差异
 
