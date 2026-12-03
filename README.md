@@ -2,6 +2,12 @@
 
 一个可以点进去「开机」的系统博物馆。原生 HTML/CSS/JS + Electron，100 件展品，鼠标点开任意一台，就进到那台机器的桌面里。
 
+## 下载 Windows 安装版
+
+不用装 Node，直接下安装包：**https://github.com/lzm-Python/os-museum/releases/latest**
+
+安装包名 `os-museum-<版本>-win-setup.exe`（1.0.0 为 81.6 MB）。每个 Release 正文里都写了对应的 SHA-256，下完可以核对一下。
+
 ## 直接运行（开发预览）
 
 ```
@@ -31,7 +37,7 @@ os-museum/
 ├─ data/systems/           100 件展品数据，按展厅分 8 个 JSON（唯一数据源）
 ├─ src/
 │  ├─ index.html
-│  ├─ app.js               大厅、筛选、进入展品、开机动画
+  ├─ app.js               大厅、筛选、进入展品、开机动画
 │  ├─ desktop.js           外壳 / 窗口管理器 / 任务栏 / 开始菜单 / 手机 / 诺基亚 / 终端
 │  └─ styles/
 │     ├─ base.css          博物馆建筑自身 UI
