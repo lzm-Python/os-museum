@@ -38,8 +38,8 @@ os-museum/
 ├─ src/
 │  ├─ index.html
   ├─ app.js               大厅、筛选、进入展品、开机动画
-│  ├─ desktop.js           外壳 / 窗口管理器 / 任务栏 / 开始菜单 / 手机 / 诺基亚 / 终端
-│  └─ styles/
+  ├─ desktop.js           外壳 / 窗口管理器 / 任务栏 / 开始菜单 / 手机 / 诺基亚 / 终端
+  └─ styles/
 │     ├─ base.css          博物馆建筑自身 UI
 │     ├─ shells.css        显示器、手机、直板机三种硬件外壳
 │     └─ skins.css         59 种系统外观变量
@@ -77,3 +77,9 @@ os-museum/
 3. 把壁纸和图标放进清单里写的路径。
 
 `skin.chrome` 决定窗口长什么样，可用的值：`terminal win1 win31 win2000 win95 winxp aero win8 win10 win11 wp7 wp macclassic platinum aqua aqua-flat macos ios1 ios3 ios6 ios7 ios17 android-old android-holo android-kk android-material android10 android14 chromeos miui hyperos oneui coloros harmony deepin yunos kde gnome unity tiled gnome-dark mint steam symbian symbian3 maemo meego asha alto amiga riscos wps next beos irix cde photon rio`。
+
+## 许可
+
+本项目代码采用 MIT 许可，全文见 [LICENSE](LICENSE)。可自由使用、修改、商用与闭源分发，只需保留版权与许可声明；作者不对使用后果承担责任。
+
+**素材不在 MIT 范围内**：各系统的壁纸、图标、厂商 Logo 的著作权与商标权归各自权利人，这里仅用于展示与教学，商用前请自行获得授权。Electron 遵循 MIT。
