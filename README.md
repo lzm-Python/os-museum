@@ -37,32 +37,34 @@ os-museum/
 ├─ data/systems/           100 件展品数据，按展厅分 8 个 JSON（唯一数据源）
 ├─ src/
 │  ├─ index.html
-  ├─ app.js               大厅、筛选、进入展品、开机动画
-  ├─ desktop.js           外壳 / 窗口管理器 / 任务栏 / 开始菜单 / 手机 / 诺基亚 / 终端
-  └─ styles/
+│  ├─ app.js               大厅、筛选、进入展品、开机动画
+│  ├─ desktop.js           外壳 / 窗口管理器 / 任务栏 / 开始菜单 / 手机 / 诺基亚 / 终端
+│  └─ styles/
 │     ├─ base.css          博物馆建筑自身 UI
 │     ├─ shells.css        显示器、手机、直板机三种硬件外壳
 │     └─ skins.css         59 种系统外观变量
 ├─ assets/
-│  ├─ wallpapers/          真实壁纸，命名规则见运行 node tools/gen-manifest.js 生成的素材清单
-│  ├─ icons/<系统id>/      该系统自己的图标
-│  ├─ logos/               厂商 Logo
-│  └─ manifest.json        机器可读的素材索引
+│  ├─ wallpapers/          壁纸；仓库里只收 7 个自绘 SVG，真实壁纸本机自备
+│  ├─ icons/<系统id>/      该系统自己的图标（本机自备，不入库）
+│  ├─ logos/               厂商 Logo（本机自备，不入库）
+│  ├─ manifest.json        素材索引（本地生成，不入库）
+│  └─ README.md            素材版权边界，先读它
 └─ tools/gen-manifest.js   改了展品数据之后重新生成素材清单（生成 assets/manifest.json 与 素材清单.md）
 ```
 
 ## 素材规则
 
-- 壁纸一律用该系统**真实的**默认壁纸或官方截图，代码里不提供纯色 / 渐变当替身。
-- 唯一的例外是数据里带 `solid` 底色的系统（Windows 1.x / 2.x / 3.x、NT 4.0、95、98）：它们当年桌面本来就是纯色，仓库内置了同色 SVG（`assets/wallpapers/<id>.svg`），不用另找壁纸图。
+- 壁纸优先用该系统**真实的**默认壁纸或官方截图，代码里不提供纯色 / 渐变当替身。
+- 例外是数据里带 `solid` 底色的系统（Windows 1.x / 2.x / 3.x、NT 4.0、95、98）：它们当年桌面本来就是纯色，仓库内置了 7 个同色 SVG（`assets/wallpapers/<id>.svg`），这些是本项目自绘的，适用 MIT。
+- **真实壁纸、系统图标、厂商 Logo 一律不入库**：`assets/wallpapers/*.jpg|png|webp`、`assets/icons/`、`assets/logos/` 都已被 `.gitignore` 挡住。只在你自己机器上用可以，提交上来或打包发出去就不再是学习用途了。详见 [assets/README.md](assets/README.md)。
 - 缺少图片时，界面会显示「缺失素材」并写出期望路径，不会伪装成真实壁纸。
 - 所有引用都是相对路径（`assets/wallpapers/winxp_bliss.jpg`），没有任何外部链接。
-- 素材清单不入库，需要时跑 `node tools/gen-manifest.js` 在本地生成（它同时更新 `assets/manifest.json`）。
+- 素材清单（`assets/manifest.json`、`素材清单.md`）也不入库，需要时跑 `node tools/gen-manifest.js` 在本地生成。
 
 ## 双端差异
 
-- 网页端：不显示厂商 Logo（避免商标素材在浏览器里直接暴露）。
-- exe 里：卡片、开机画面、任务栏开始按钮都会加载真实厂商 Logo。
+- 网页端：不显示厂商 Logo。
+- exe 里：卡片、开机画面、任务栏开始按钮都会加载厂商 Logo，但需要你本地先放好 `assets/logos/`。公开分发的安装包里不应带这些图。
 
 判断依据是 `window.museumHost.isElectron`，由 preload 注入。
 
@@ -74,12 +76,12 @@ os-museum/
 
 1. 在 `data/systems/` 对应展厅的 JSON 里追加一条，字段照抄现有条目。
 2. `node tools/gen-manifest.js` 重新生成素材清单。
-3. 把壁纸和图标放进清单里写的路径。
+3. 把壁纸和图标放进清单里写的路径（本机目录，别提交进仓库）。
 
 `skin.chrome` 决定窗口长什么样，可用的值：`terminal win1 win31 win2000 win95 winxp aero win8 win10 win11 wp7 wp macclassic platinum aqua aqua-flat macos ios1 ios3 ios6 ios7 ios17 android-old android-holo android-kk android-material android10 android14 chromeos miui hyperos oneui coloros harmony deepin yunos kde gnome unity tiled gnome-dark mint steam symbian symbian3 maemo meego asha alto amiga riscos wps next beos irix cde photon rio`。
 
 ## 许可
 
-本项目代码采用 MIT 许可，全文见 [LICENSE](LICENSE)。可自由使用、修改、商用与闭源分发，只需保留版权与许可声明；作者不对使用后果承担责任。
+本项目代码与 7 个纯色 SVG 采用 MIT 许可，全文见 [LICENSE](LICENSE)。可自由使用、修改、商用与闭源分发，只需保留版权与许可声明；作者不对使用后果承担责任。
 
-**素材不在 MIT 范围内**：各系统的壁纸、图标、厂商 Logo 的著作权与商标权归各自权利人，这里仅用于展示与教学，商用前请自行获得授权。Electron 遵循 MIT。
+**仓库里不包含任何第三方壁纸、系统图标或厂商 Logo。** 你自行补充的素材，其著作权与商标权归各自权利人，仅供本机展示与教学，不能再分发；商用前请自行获得授权。Electron 遵循 MIT。
