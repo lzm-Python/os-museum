@@ -4,3 +4,18 @@ dist/
 build/
 shots/*.png
 shots/*.log
+
+# ===== 第三方素材一律不入库 =====
+# 各系统的壁纸、系统图标、厂商 Logo，著作权与商标权归各自权利人。
+# 允许在本机自备用于展示与教学，但一旦提交进公开仓库，就把仓库变成了再分发渠道。
+# 自带入库的只有 assets/wallpapers/*.svg，那是本项目自绘的纯色壁纸。
+assets/wallpapers/*.jpg
+assets/wallpapers/*.jpeg
+assets/wallpapers/*.png
+assets/wallpapers/*.webp
+assets/wallpapers/*.gif
+assets/wallpapers/*.bmp
+assets/icons/
+assets/logos/
+assets/manifest.json
+素材清单.md
