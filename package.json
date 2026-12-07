@@ -5,7 +5,7 @@
   "description": "World OS History Museum - a clickable museum of operating systems",
   "main": "main.js",
   "author": "OS Museum",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "private": true,
   "scripts": {
     "start": "electron .",
