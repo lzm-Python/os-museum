@@ -330,7 +330,8 @@
       '<div class="row"><span class="k">厂商</span><span>' + sys.vendor + '</span></div>' +
       '<div class="row"><span class="k">发布年</span><span>' + sys.year + '</span></div>' +
       '<div class="row"><span class="k">外观</span><span>' + sys.skin.chrome + '</span></div>' +
-      '<p style="margin-top:12px;color:#666">本展品为界面复刻，用于系统史陈列。</p>';
+      '<p style="margin-top:12px;color:#666">本展品为界面复刻，用于系统史陈列。</p>' +
+      '<p style="margin-top:10px;padding-top:8px;border-top:1px solid #ddd;color:#777;font-size:11px;line-height:1.8">© 2026 Quiddre (LZM). All Rights Reserved.<br>本软件为 Quiddre 生态系统的一部分，遵循开源协议，30年不闭源。</p>';
     return wrap;
   }
 
